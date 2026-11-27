@@ -1,7 +1,7 @@
 # Checklist
 - [x] Repositorio con README, código y dependencias
 - [x] Tests pytest ejecutados (7/7 — `evidencias/01_pytest.log`)
-- [ ] Pipeline ejecutado y evidencia de resultado (GitHub Actions: añadir captura del run en verde)
+- [x] Pipeline ejecutado: run rojo (test fallido) y run verde en GitHub Actions — ver MEMORIA §3
 - [x] MLflow registra parámetros, métricas y modelo (`evidencias/03`, `06`)
 - [x] Quality gate probado (aprobado y fallido) (`evidencias/03`, `04`)
 - [x] API responde en /health y /predict (`evidencias/08`, `08a`)
