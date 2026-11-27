@@ -8,4 +8,4 @@
 - [x] Imagen Docker construida (`evidencias/05`)
 - [x] AIOps: anomalías detectadas y limitaciones explicadas (`evidencias/07`, `MEMORIA.md` §7)
 - [x] Memoria breve y evidencias sin secretos (`Memoria_Mision_11.docx`, capturas en `evidencias/capturas/`)
-- [ ] Defensa individual preparada
+- [x] Defensa individual preparada (`Defensa_Individual.md`)
