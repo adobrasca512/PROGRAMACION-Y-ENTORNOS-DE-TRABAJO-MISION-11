@@ -11,7 +11,8 @@ Proyecto didáctico: clasificador Iris, API FastAPI, CI/CD (GitLab CI y GitHub A
 | `.gitlab-ci.yml` | Pipeline GitLab: test → quality → ml → package |
 | `.github/workflows/ci.yml` | Mismo pipeline en GitHub Actions (+ smoke test del contenedor) |
 | `evidencias/` | Logs de ejecución de cada reto |
-| `MEMORIA.md` | Memoria técnica |
+| `Memoria_Mision_11.docx` | Memoria técnica (Word, con anexo de capturas) |
+| `evidencias/capturas/` | Capturas de pipeline, MLflow, API y AIOps |
 
 ## Inicio rápido
 ```bash
