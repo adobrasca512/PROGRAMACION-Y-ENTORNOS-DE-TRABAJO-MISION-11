@@ -1,0 +1,11 @@
+$ python src/anomaly.py
+Anomalías (índices de muestra): [4, 35, 112, 139, 178]
+Nota: una anomalía estadística requiere investigación; no prueba un incidente.
+
+# Detalle de las muestras marcadas
+Base: latencia media=109.6 ms, error medio=0.0100
+  muestra   4: latencia=  86.6 ms  error=0.0018  -> falso positivo probable (ruido normal)
+  muestra  35: latencia= 410.0 ms  error=0.2100  -> INCIDENTE INYECTADO
+  muestra 112: latencia= 520.0 ms  error=0.3200  -> INCIDENTE INYECTADO
+  muestra 139: latencia= 145.0 ms  error=0.0124  -> falso positivo probable (ruido normal)
+  muestra 178: latencia= 360.0 ms  error=0.1900  -> INCIDENTE INYECTADO

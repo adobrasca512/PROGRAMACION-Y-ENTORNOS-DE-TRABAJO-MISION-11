@@ -1,0 +1,52 @@
+stages:
+  - test
+  - quality
+  - ml
+  - package
+
+default:
+  image: python:3.11-slim
+
+before_script:
+  - pip install -r requirements.txt
+
+test:
+  stage: test
+  script:
+    - pytest -q
+
+quality:
+  stage: quality
+  script:
+    - flake8 src tests --select=E9,F63,F7,F82 --show-source --statistics
+
+train_and_validate:
+  stage: ml
+  variables:
+    MIN_ACCURACY: '0.80'
+  script:
+    - python src/train.py
+  artifacts:
+    when: always
+    paths:
+      - models/model.joblib
+      - mlruns/
+      - mlflow.db
+    expire_in: 1 week
+
+package:
+  stage: package
+  image: docker:27-cli
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ''
+  before_script: []
+  dependencies:
+    - train_and_validate
+  script:
+    - docker build -t mission11:$CI_COMMIT_SHORT_SHA .
+  rules:
+    - if: '$CI_COMMIT_BRANCH'
+# Requiere runner autorizado para Docker-in-Docker. No publica en registry.

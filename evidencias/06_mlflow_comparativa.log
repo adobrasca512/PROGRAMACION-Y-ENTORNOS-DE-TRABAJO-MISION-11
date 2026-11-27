@@ -1,0 +1,9 @@
+Experimento mision11_iris (backend sqlite:///mlflow.db)
+                          run_id params.n_estimators params.min_accuracy  metrics.accuracy  metrics.f1_macro tags.quality_gate
+77ff4a8a8d904d26b9031a12b4e366b4                   5                 0.8          0.921053          0.922963              PASS
+f8bf992f171b4c9e8f6714180c7e3009                  60                 0.8          0.947368          0.948718              PASS
+0d4f88e356a440dabfb05aea6aaeb6c2                  60                0.99          0.947368          0.948718              FAIL
+77ff4a8a (modelo registrado como LoggedModel)
+f8bf992f (modelo registrado como LoggedModel)
+0d4f88e3 (modelo registrado como LoggedModel)
+LoggedModels: [('model', '0d4f88e3'), ('model', 'f8bf992f'), ('model', '77ff4a8a')]

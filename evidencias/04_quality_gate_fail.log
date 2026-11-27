@@ -1,0 +1,4 @@
+$ MIN_ACCURACY=0.99 python src/train.py   # gate forzado a fallar
+n_estimators=60 accuracy=0.9474 f1_macro=0.9487 threshold=0.9900
+Quality gate FAIL: 0.9474 < 0.9900
+exit=1

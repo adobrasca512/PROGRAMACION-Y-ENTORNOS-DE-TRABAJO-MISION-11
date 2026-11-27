@@ -1,0 +1,9 @@
+$ N_ESTIMATORS=5 python src/train.py
+n_estimators=5 accuracy=0.9211 f1_macro=0.9230 threshold=0.8000
+Quality gate PASS -> modelo guardado en C:\Users\Msi\OneDrive - Universidad Europea de Madrid\Documents\01 - PROGRAMACION Y ENTORNOS DE TRABAJO\MISIÓN 11\models\model.joblib
+exit=0
+
+$ python src/train.py   # MIN_ACCURACY=0.80 (por defecto)
+n_estimators=60 accuracy=0.9474 f1_macro=0.9487 threshold=0.8000
+Quality gate PASS -> modelo guardado en C:\Users\Msi\OneDrive - Universidad Europea de Madrid\Documents\01 - PROGRAMACION Y ENTORNOS DE TRABAJO\MISIÓN 11\models\model.joblib
+exit=0

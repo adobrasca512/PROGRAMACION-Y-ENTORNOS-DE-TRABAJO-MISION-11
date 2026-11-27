@@ -1,0 +1,47 @@
+$ docker build -t mission11:local .
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.2s
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 3.4s
+#4 [internal] load .dockerignore
+#4 DONE 0.2s
+#5 [internal] load build context
+#5 DONE 0.3s
+#6 [1/6] FROM docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#6 DONE 0.4s
+#6 [1/6] FROM docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#6 DONE 31.3s
+#6 [1/6] FROM docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#6 DONE 32.3s
+#6 [1/6] FROM docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#6 DONE 36.3s
+#6 [1/6] FROM docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#6 DONE 36.4s
+#7 [2/6] WORKDIR /app
+#7 DONE 0.8s
+#8 [3/6] COPY requirements.txt ./
+#8 DONE 0.1s
+#9 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 DONE 379.8s
+#10 [5/6] COPY src ./src
+#10 DONE 1.1s
+#11 [6/6] COPY models ./models
+#11 DONE 0.1s
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 376.2s done
+#12 exporting manifest sha256:55d881ce0797c85d61355fdf468ce0b8eff5e49bb33dd3ac82ce23654433ab7b
+#12 exporting manifest sha256:55d881ce0797c85d61355fdf468ce0b8eff5e49bb33dd3ac82ce23654433ab7b 0.8s done
+#12 exporting config sha256:c021c39cb766dfdbc1e264a14a26d49ea685646a18e009b4dc0872ab1b5adb25
+#12 exporting config sha256:c021c39cb766dfdbc1e264a14a26d49ea685646a18e009b4dc0872ab1b5adb25 1.1s done
+#12 exporting attestation manifest sha256:108ca6465adb1037322d8be9f78840243ad45cebf2cb9b1c039a4398e2828b8a
+#12 exporting attestation manifest sha256:108ca6465adb1037322d8be9f78840243ad45cebf2cb9b1c039a4398e2828b8a 1.1s done
+#12 exporting manifest list sha256:24ce88ea3572620a93389aaaf638324e07044e1eee4dc22bcbbe463c93746e89
+#12 exporting manifest list sha256:24ce88ea3572620a93389aaaf638324e07044e1eee4dc22bcbbe463c93746e89 0.5s done
+#12 naming to docker.io/library/mission11:local
+#12 naming to docker.io/library/mission11:local 0.3s done
+#12 DONE 1174.7s
+Imagen resultante: mission11:local  id=323f7cd1837a  tamaño=1.37GB

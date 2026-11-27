@@ -1,0 +1,71 @@
+# Equivalente en GitHub Actions de .gitlab-ci.yml: test -> quality -> ml -> package
+name: CI Mision 11
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      min_accuracy:
+        description: 'Umbral del quality gate (prueba 1.01 para forzar fallo)'
+        default: '0.80'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+  quality:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install -r requirements.txt
+      - run: flake8 src tests --select=E9,F63,F7,F82 --show-source --statistics
+
+  train_and_validate:
+    needs: quality
+    runs-on: ubuntu-latest
+    env:
+      MIN_ACCURACY: ${{ github.event.inputs.min_accuracy || '0.80' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python src/train.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modelo-y-mlruns
+          path: |
+            models/
+            mlruns/
+            mlflow.db
+          retention-days: 7
+          if-no-files-found: ignore
+
+  package:
+    needs: train_and_validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: modelo-y-mlruns }
+      - name: Comprobar que el modelo pasó el quality gate
+        run: test -f models/model.joblib
+      - run: docker build -t mission11:${GITHUB_SHA::7} .
+      - name: Smoke test de la API en el contenedor
+        run: |
+          docker run -d --name api -p 8000:8000 mission11:${GITHUB_SHA::7}
+          for i in $(seq 1 30); do curl -fs localhost:8000/health && break; sleep 1; done
+          curl -fs -X POST localhost:8000/predict -H 'Content-Type: application/json' -d '{"features":[5.1,3.5,1.4,0.2]}'
+          docker rm -f api
+# No publica en ningún registry ni despliega: CD real requiere credenciales y aprobación.

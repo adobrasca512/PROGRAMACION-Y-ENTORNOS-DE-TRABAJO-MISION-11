@@ -1,0 +1,4 @@
+🚀 MISIÓN 11 · DevOps, MLOps y AIOps
+Antes de clase: revisad GitLab CI/CD, Docker, pytest y conceptos de entrenamiento y métricas de modelos. Tened instalados Python 3.11+, Git y Docker y comprobad vuestro acceso a GitLab.
+Recursos: https://docs.gitlab.com/ci/ ; https://mlflow.org/docs/latest/ ; https://docs.docker.com/get-started/ ; https://scikit-learn.org/stable/modules/outlier_detection.html
+En clase automatizaremos pruebas, registraremos experimentos MLflow y detectaremos anomalías en métricas operativas. Venid con el entorno preparado; no es necesario desplegar nada en AWS antes de la sesión.
